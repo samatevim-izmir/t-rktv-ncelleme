@@ -1,0 +1,60 @@
+================================================================================
+TÜRK IPTV & GEMINI API - ASİSTAN GÜNLÜĞÜ (DEVELOPMENT LOG)
+Oluşturulma / Güncelleme Tarihi: 29 Mart 2026
+Dosya Yolu: C:\Users\ERDEM EV\Desktop\ASISTAN_GUNLUGU.txt
+================================================================================
+
+[29.03.2026 - 12:00:15] PROJE BAŞLANGICI VE GEMINI API KURULUMU
+- Gemini API projesi için Interactions API ve en güncel modeller (`gemini-4-hydrogen`) araştırıldı.
+- Python 3.11 ve `google-genai` SDK'sı sisteme kuruldu.
+- Kodlama asistanı için `gemini-api-dev` skill'i ve Docs MCP server entegrasyonu hazırlandı.
+
+[29.03.2026 - 13:15:40] AYLİN TV GELİŞTİRME & KOD KORUMA
+- Aylin TV Gelistirme projesi (`D:\Aylin TV Gelistirme`) için `implementation_plan.artifact.md` ve `task.artifact.md` hazırlandı.
+- Turk IP mimarisi Aylin TV'ye uyarlandı.
+- Kullanıcının kesin talimatı ("Aylin TV kesinlikle bozulmayacak, ellenmeyecek") üzerine Aylin TV kodları koruma altına alındı ve donduruldu.
+
+[29.03.2026 - 14:30:10] TÜRK IP PROJESİ & M3U OYNATMA LİSTELERİ
+- `D:\ip tv icin gerekli uyglamalar` klasöründeki araçlar (`ExoPlayerTvManager.kt`, HLS Web Player'lar, M3U Checker scriptleri) Turk IP `tools/` klasörüne aktarıldı.
+- `tv_ulusal.m3u8` tarandı, güncellendi, mükerrer kanallar temizlenerek teke düşürüldü.
+- Ulusal radyo listeleri taranarak `radyo_master.m3u8` oluşturuldu.
+- Tüm TV ve Radyo listeleri `master_playlist.m3u8` altında birleştirildi.
+
+[29.03.2026 - 15:45:22] UYGULAMA İKONU VE İSİM GÜNCELLEMESİ
+- `D:\images.jpg` görseli kullanılarak Turk IP ve Aylin TV projelerinin tüm ekran yoğunluklarına (`mdpi` - `xxxhdpi`) uygun launcher ikonları üretildi.
+- Android Adaptive Icon yapısı (`ic_launcher_logo.webp`) ile ikonların ekranda kusursuz görünmesi sağlandı.
+- Uygulama adı **"Türk IPTV"** olarak güncellendi.
+
+[29.03.2026 - 17:10:05] UNIVERSAL APK VE KATEGORİ KİLİDİ
+- `:tv` ve `:mobile` modülleri birleştirilerek hem telefonlarda hem de MEmu TV emülatöründe çalışan tek **Universal APK** (`TurkIP_Universal_Debug.apk`) yapısına geçildi (eski `:tv` modülü kaldırıldı).
+- Kategori kilitli kanal geçişi eklendi: Kanal değiştirirken listenin sonuna gelindiğinde grup atlama (TV'den Radyo'ya geçme) engellendi; TV TV'de, Radyo Radyo'da kaldı.
+
+[29.03.2026 - 18:25:50] M3U VE NUVIO KAYNAK YÖNETİMİ & DOSYA SEÇİCİ
+- Uygulama içine M3U dosyası, M3U linki ve Nuvio Manifest (`manifest.json`) ekleme paneli eklendi.
+- Cihaz hafızasından doğrudan `.m3u`, `.m3u8` ve `.txt` dosyası seçme (`ActivityResultContracts.GetContent`) entegre edildi.
+- Kalıcı depolama için **JSON (`org.json.JSONArray`)** formatına geçildi; varsayılan liste sabit tutulurken özel eklenen kanalların tek tek veya toplu silinebilmesi sağlandı.
+- Canlı ilerleme çubuğu (`LinearProgressIndicator`), yüzde takibi ve yükleme tamamlandı başarı rozeti eklendi.
+
+[29.03.2026 - 19:40:12] YAYIN DOĞRULAMA VE NUVIO EKOSİSTEMİ
+- Yüklenen M3U/Nuvio içeriklerindeki yayın URL'lerinin HTTP/HTTPS yönlendirmeleri (`redirects`) ve aktiflik durumları optimize edildi.
+- NuvioMedia ekosistemi (`NuvioMobile`, `NuvioTV`, `NuvioEngine`) entegre edildi: Resmî Nuvio kaynak yükleme butonu, Torrent/Magnet desteği ve NuvioTV Stream Fallback (kopan yayını otomatik 3 kez yenileme) mekanizması eklendi.
+
+[29.03.2026 - 21:10:30] MASAÜSTÜ (DESKTOP) SÜRÜMÜ VE EXE DERLEME
+- `D:\Turk IP Desktop` klasöründe Python `pywebview` ve HLS.js tabanlı bağımsız Windows Masaüstü sürümü oluşturuldu.
+- **Fare Kontrolleri**: Sol Tık = Seç/Oynat, Sağ Tık = Geri/Kapat, Fare Tekerleği (Scroll) = Kategori içi kanal değiştirme.
+- APK'daki tüm kanallar, splash açılış ekranı, radyo arka plan döngüsü ve M3U/Nuvio yönetim paneli masaüstü sürümüne aktarıldı.
+- PyInstaller kullanılarak uygulama **`Türk_IPTV_Desktop.exe`** olarak derlendi ve kullanıcının masaüstüne kopyalandı (`C:\Users\ERDEM EV\Desktop\Türk_IPTV_Desktop.exe`).
+
+[29.03.2026 - 23:15:40] APK KANALLARININ TAMAMININ (64 KANAL) MASAÜSTÜ EXE'YE OTOMATİK AKTARIMI
+- APK kaynak kodundaki (`IptvViewModel.kt`) tüm TV, Sinema TV, Belgesel, Müzik TV ve Radyo kanalları (toplam 64 kanal) otomatik olarak ayrıştırıldı ve masaüstü veritabanına birebir işlendi.
+- `splash_intro.mp4`, `radio_bg.mp4`, logolar, fare kontrolleri ve M3U/Nuvio yönetim paneliyle birlikte **`Türk_IPTV_Desktop.exe`** sıfır hata ile yeniden derlendi ve masaüstüne yerleştirildi.
+
+[29.03.2026 - 23:59:00] GELİŞMİŞ AYARLAR MENÜSÜ, GİTHUB GÜNCELLEME VE EBEVEYN KİLİDİ (PIN) ENTEGRASYONU
+- **Ayarlar Menüsü**: Masaüstü uygulamaya "⚙️ Ayarlar & Kilit" sekmesi eklendi.
+- **GitHub Otomatik Güncelleme**: `https://github.com/samatevim-izmir` adresindeki `türk-tv-güncelleme` deposundan (raw URL) tek tıkla liste ve kanal güncelleme özelliği entegre edildi.
+- **Ebeveyn Kilidi (PIN Koruması)**: Ayarlar menüsünden istenen kanalların kilitlenebilmesi ve 4 haneli PIN şifresinin belirlenmesi/güncellenmesi sağlandı. Kilitli bir kanal açılmak istendiğinde siyah ekran üzerinde PIN giriş ekranı gelir; şifre doğru girilirse yayın başlar, kanal değiştirildiğinde kilit yeniden devreye girer.
+- **Final EXE Derlemesi**: Tüm bu üst düzey özelliklerle birlikte **`Türk_IPTV_Desktop.exe`** PyInstaller ile yeniden derlenerek masaüstüne (`C:\Users\ERDEM EV\Desktop\Türk_IPTV_Desktop.exe`) son haliyle yerleştirildi.
+
+================================================================================
+[OTOMATİK GÜNLÜK KAYDI AKTİF] - Sonraki tüm işlemler bu dosyaya anlık olarak işlenecektir.
+================================================================================

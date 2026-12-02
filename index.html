@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Türk IPTV Desktop</title>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+        body { font-family: 'Segoe UI', sans-serif; background: #0f0f15; color: #fff; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+        
+        .splash-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.6s; }
+        .splash-video { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; }
+        .splash-content { position: relative; z-index: 2; text-align: center; background: rgba(0,0,0,0.6); padding: 30px 50px; border-radius: 16px; border: 1px solid rgba(168,85,247,0.4); }
+        .splash-title { font-size: 36px; font-weight: bold; color: #a855f7; margin-bottom: 8px; }
+        .splash-sub { font-size: 16px; color: #ccc; margin-bottom: 20px; }
+        .skip-btn { background: #a855f7; color: #fff; border: none; padding: 10px 24px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: bold; }
+        .skip-btn:hover { background: #9333ea; }
+
+        header { background: #181824; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2a2a3d; }
+        .logo { font-size: 22px; font-weight: bold; color: #a855f7; display: flex; align-items: center; gap: 10px; }
+        .header-btns { display: flex; gap: 10px; }
+        .nav-btn { background: #2a2a3d; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; transition: 0.2s; }
+        .nav-btn:hover { background: #a855f7; }
+        .categories { display: flex; gap: 10px; padding: 12px 24px; background: #13131d; border-bottom: 1px solid #222233; overflow-x: auto; }
+        .cat-chip { padding: 6px 14px; background: #222233; border-radius: 20px; font-size: 13px; cursor: pointer; opacity: 0.8; }
+        .cat-chip.active, .cat-chip:hover { background: #a855f7; opacity: 1; font-weight: bold; }
+        .main-container { flex: 1; display: flex; overflow: hidden; position: relative; }
+        .channel-list { flex: 1; padding: 16px 24px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; align-content: start; }
+        .channel-card { background: #1b1b28; padding: 16px; border-radius: 12px; border: 1px solid #2d2d42; cursor: pointer; transition: 0.2s; display: flex; justify-content: space-between; align-items: center; }
+        .channel-card:hover { border-color: #a855f7; transform: translateY(-2px); background: #222235; }
+        .channel-info h4 { font-size: 15px; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+        .channel-info p { font-size: 12px; color: #8888aa; }
+        .play-icon { color: #a855f7; font-weight: bold; }
+        
+        .player-modal { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #000; display: none; flex-direction: column; z-index: 100; }
+        .player-modal.active { display: flex; }
+        .player-content { position: relative; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; }
+        video { width: 100%; height: 100%; object-fit: contain; z-index: 2; }
+        .radio-bg-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; opacity: 0.4; pointer-events: none; }
+        
+        /* PIN Lock Overlay */
+        .pin-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 50; display: none; flex-direction: column; justify-content: center; align-items: center; }
+        .pin-overlay.active { display: flex; }
+        .pin-box { background: #1b1b28; border: 1px solid #a855f7; padding: 30px; border-radius: 16px; text-align: center; width: 350px; }
+        .pin-input { width: 100%; padding: 12px; font-size: 20px; text-align: center; background: #0f0f15; border: 1px solid #33334d; color: #fff; border-radius: 8px; margin: 15px 0; letter-spacing: 4px; }
+
+        .player-bar { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.9)); padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; z-index: 5; opacity: 0; transition: 0.3s; }
+        .player-modal:hover .player-bar { opacity: 1; }
+        
+        .dialog { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #1b1b28; border: 1px solid #a855f7; padding: 24px; border-radius: 16px; width: 550px; max-height: 85vh; z-index: 200; display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.8); flex-direction: column; }
+        .dialog.active { display: flex; }
+        textarea, input[type="text"], input[type="password"] { width: 100%; background: #0f0f15; border: 1px solid #33334d; color: #fff; padding: 10px; border-radius: 8px; margin: 8px 0; }
+        textarea { height: 90px; resize: none; }
+        .dialog-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px; }
+        .custom-items-list { max-height: 150px; overflow-y: auto; margin-top: 8px; }
+        .custom-item { background: #111119; padding: 8px 12px; border-radius: 6px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+        .del-btn { color: #ff4444; cursor: pointer; background: none; border: none; font-size: 13px; }
+        .tab-buttons { display: flex; gap: 10px; margin-bottom: 12px; border-bottom: 1px solid #2a2a3d; padding-bottom: 8px; }
+        .tab-btn { background: none; border: none; color: #8888aa; font-size: 14px; cursor: pointer; padding: 4px 8px; font-weight: bold; }
+        .tab-btn.active { color: #a855f7; border-bottom: 2px solid #a855f7; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body oncontextmenu="handleRightClick(event)">
+
+    <div class="splash-overlay" id="splash">
+        <video class="splash-video" id="splashVideo" src="./assets/splash_intro.mp4" autoplay muted></video>
+        <div class="splash-content">
+            <div class="splash-title">Türk IPTV Desktop</div>
+            <div class="splash-sub">Canlı Yayın, IPTV & Radyo Oynatıcı</div>
+            <button class="skip-btn" onclick="hideSplash()">İzle / Geç</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">📺 Türk IPTV Desktop</div>
+        <div class="header-btns">
+            <button class="nav-btn" onclick="openAddDialog()">➕ M3U & Nuvio Ekle</button>
+            <button class="nav-btn" onclick="openSettingsDialog()">⚙️ Ayarlar & Kilit</button>
+        </div>
+    </header>
+    <div class="categories" id="catRow"></div>
+    <div class="main-container">
+        <div class="channel-list" id="channelList"></div>
+        <div class="player-modal" id="playerModal">
+            <!-- PIN Lock Overlay -->
+            <div class="pin-overlay" id="pinOverlay">
+                <div class="pin-box">
+                    <h3>🔒 Ebeveyn Korumalı Kanal</h3>
+                    <p style="font-size:13px; color:#aaa; margin-top:6px;">Bu kanal kilitlidir. Lütfen 4 haneli PIN şifresini giriniz:</p>
+                    <input type="password" id="pinInput" class="pin-input" maxlength="4" placeholder="****">
+                    <div id="pinError" style="color:#ff4444; font-size:12px; margin-bottom:10px;"></div>
+                    <div style="display:flex; gap:10px; justify-content:center;">
+                        <button class="nav-btn" onclick="closePlayer()">İptal</button>
+                        <button class="nav-btn" style="background:#a855f7;" onclick="verifyPin()">Kilidi Aç</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="player-content">
+                <video class="radio-bg-video" id="radioBgVideo" src="./assets/radio_bg.mp4" loop muted></video>
+                <video id="videoPlayer" controls autoplay></video>
+            </div>
+            <div class="player-bar">
+                <div>
+                    <h3 id="playerTitle">Kanal</h3>
+                    <span id="playerCat" style="font-size:12px; color:#aaa;">TV</span>
+                </div>
+                <button class="nav-btn" onclick="closePlayer()">✕ Kapat (Sağ Tık)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add & Manage Dialog -->
+    <div class="dialog" id="addDialog">
+        <h3>➕ M3U / Nuvio Kaynak Ekle & Yönet</h3>
+        <textarea id="m3uInput" placeholder="M3U linki, .m3u / .txt dosya içeriği veya Nuvio manifest URL yapıştırın..."></textarea>
+        <div id="statusMsg" style="font-size:12px; margin-bottom:10px; color:#a855f7;"></div>
+        
+        <div style="font-size:13px; font-weight:bold; margin-top:6px;">Eklenen Özel Kanallar:</div>
+        <div class="custom-items-list" id="customList"></div>
+
+        <div class="dialog-actions">
+            <button class="nav-btn" onclick="clearAllCustom()">Tümünü Sil</button>
+            <button class="nav-btn" onclick="closeAddDialog()">Kapat</button>
+            <button class="nav-btn" style="background:#a855f7" onclick="submitCustom()">Ekle & Otomatik Grupla</button>
+        </div>
+    </div>
+
+    <!-- Settings & Parental Control Dialog -->
+    <div class="dialog" id="settingsDialog" style="width: 550px;">
+        <h3>⚙️ Ayarlar & Ebeveyn Kontrolü</h3>
+
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="switchTab('tabLock', this)">🔒 Kanal Kilitleri</button>
+            <button class="tab-btn" onclick="switchTab('tabUpdates', this)">🔄 Güncellemeler</button>
+        </div>
+
+        <div class="tab-content active" id="tabLock">
+            <p style="font-size:13px; color:#aaa; margin-bottom:8px;">Kanal kilitlemek veya kaldırmak için listeden seçin:</p>
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
+                <input type="password" id="newPinInput" placeholder="Yeni Ebeveyn PIN (4 hane)" maxlength="4" style="margin:0; flex:1;">
+                <button class="nav-btn" onclick="saveNewPin()">PIN Güncelle</button>
+            </div>
+            <div class="custom-items-list" id="lockChannelsList" style="max-height: 200px;"></div>
+        </div>
+
+        <div class="tab-content" id="tabUpdates">
+            <div style="background:#111119; padding:16px; border-radius:10px; margin-bottom:12px;">
+                <h4 style="margin-bottom:6px; color:#a855f7;">Oynatma Listelerini Güncelle</h4>
+                <p style="font-size:12px; color:#aaa; margin-bottom:10px;">GitHub üzerindeki güncel listeleri (samatevim-izmir/türk-tv-güncelleme) indirerek kanalları tazeleyin.</p>
+                <button class="nav-btn" style="background:#a855f7;" onclick="updatePlaylistsFromGithub()">🔄 Listeleri ve Kanalları Güncelle</button>
+            </div>
+
+            <div style="background:#111119; padding:16px; border-radius:10px;">
+                <h4 style="margin-bottom:6px; color:#a855f7;">Uygulama Güncellemesi</h4>
+                <p style="font-size:12px; color:#aaa; margin-bottom:10px;">GitHub deposundan en son uygulama sürümünü ve güncellemeleri kontrol edin.</p>
+                <button class="nav-btn" onclick="checkAppUpdate()">🚀 Uygulamayı Güncelle</button>
+            </div>
+        </div>
+
+        <div id="settingsStatus" style="font-size:12px; margin-top:10px; color:#a855f7;"></div>
+
+        <div class="dialog-actions">
+            <button class="nav-btn" onclick="closeSettingsDialog()">Kapat</button>
+        </div>
+    </div>
+
+    <script>
+        let allChannels = [];
+        let lockedChannels = [];
+        let parentalPin = "1234";
+        let activeCategory = 'Tümü';
+        let currentChannelIndex = -1;
+        let isPlayerOpen = false;
+        let pendingChannelToPlay = null;
+        let hls = null;
+
+        window.onload = function() {
+            const splashVid = document.getElementById('splashVideo');
+            splashVid.onended = function() { hideSplash(); };
+            setTimeout(() => { hideSplash(); }, 4000);
+
+            reloadAllData();
+        };
+
+        function hideSplash() {
+            const sp = document.getElementById('splash');
+            if (sp) {
+                sp.style.opacity = '0';
+                setTimeout(() => sp.style.display = 'none', 600);
+            }
+        }
+
+        function reloadAllData() {
+            pywebview.api.get_app_data().then(res => {
+                allChannels = res.channels;
+                lockedChannels = res.locked_channels || [];
+                parentalPin = res.pin || "1234";
+                renderCategories();
+                renderChannels();
+                renderCustomList();
+                renderLockList();
+            });
+        }
+
+        function renderCategories() {
+            const cats = ['Tümü', ...new Set(allChannels.map(c => c.category))];
+            const row = document.getElementById('catRow');
+            row.innerHTML = cats.map(c => `<div class="cat-chip ${c === activeCategory ? 'active' : ''}" onclick="selectCat('${c}')">${c}</div>`).join('');
+        }
+
+        function selectCat(cat) {
+            activeCategory = cat;
+            renderCategories();
+            renderChannels();
+        }
+
+        function renderChannels() {
+            const list = document.getElementById('channelList');
+            const filtered = activeCategory === 'Tümü' ? allChannels : allChannels.filter(c => c.category === activeCategory);
+            list.innerHTML = filtered.map((c, i) => {
+                const isLocked = lockedChannels.includes(c.id);
+                return `
+                    <div class="channel-card" onclick="playChannelByFilteredIndex(${i})">
+                        <div class="channel-info">
+                            <h4>${isLocked ? '🔒 ' : ''}${c.name}</h4>
+                            <p>${c.category}</p>
+                        </div>
+                        <span class="play-icon">▶</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderCustomList() {
+            const list = document.getElementById('customList');
+            const customs = allChannels.filter(c => c.custom);
+            if (customs.length === 0) {
+                list.innerHTML = '<div style="color:#666; font-size:12px; padding:6px;">Henüz özel kanal eklenmedi.</div>';
+                return;
+            }
+            list.innerHTML = customs.map(c => `
+                <div class="custom-item">
+                    <span>${c.name} (${c.category})</span>
+                    <button class="del-btn" onclick="deleteSingle('${c.id}')">Sil</button>
+                </div>
+            `).join('');
+        }
+
+        function renderLockList() {
+            const list = document.getElementById('lockChannelsList');
+            list.innerHTML = allChannels.map(c => {
+                const isLocked = lockedChannels.includes(c.id);
+                return `
+                    <div class="custom-item">
+                        <span>${isLocked ? '🔒 ' : ''}${c.name} (${c.category})</span>
+                        <button class="nav-btn" style="padding:4px 10px; background:${isLocked ? '#ff4444' : '#2a2a3d'};" onclick="toggleLock('${c.id}')">
+                            ${isLocked ? 'Kilidi Kaldır' : 'Kilitle'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleLock(id) {
+            pywebview.api.toggle_channel_lock(id).then(res => {
+                lockedChannels = res.locked_channels;
+                renderChannels();
+                renderLockList();
+            });
+        }
+
+        function saveNewPin() {
+            const pin = document.getElementById('newPinInput').value;
+            if (pin.length !== 4) {
+                document.getElementById('settingsStatus').innerText = "❌ PIN 4 haneli olmalıdır!";
+                return;
+            }
+            pywebview.api.set_parental_pin(pin).then(res => {
+                if (res.success) {
+                    parentalPin = pin;
+                    document.getElementById('settingsStatus').innerText = "✅ Ebeveyn PIN başarıyla güncellendi!";
+                    document.getElementById('newPinInput').value = "";
+                }
+            });
+        }
+
+        function playChannelByFilteredIndex(idx) {
+            const filtered = activeCategory === 'Tümü' ? allChannels : allChannels.filter(c => c.category === activeCategory);
+            const target = filtered[idx];
+            if (!target) return;
+            currentChannelIndex = idx;
+            pendingChannelToPlay = target;
+
+            // Check if locked
+            if (lockedChannels.includes(target.id)) {
+                isPlayerOpen = true;
+                document.getElementById('playerTitle').innerText = target.name;
+                document.getElementById('playerCat').innerText = target.category;
+                document.getElementById('playerModal').classList.add('active');
+                document.getElementById('pinOverlay').classList.add('active');
+                document.getElementById('pinInput').value = "";
+                document.getElementById('pinError').innerText = "";
+                document.getElementById('pinInput').focus();
+                return;
+            }
+
+            executePlayChannel(target);
+        }
+
+        function verifyPin() {
+            const entered = document.getElementById('pinInput').value;
+            if (entered === parentalPin) {
+                document.getElementById('pinOverlay').classList.remove('active');
+                if (pendingChannelToPlay) {
+                    executePlayChannel(pendingChannelToPlay);
+                }
+            } else {
+                document.getElementById('pinError').innerText = "❌ Hatalı PIN şifresi!";
+                document.getElementById('pinInput').value = "";
+            }
+        }
+
+        function executePlayChannel(target) {
+            isPlayerOpen = true;
+            document.getElementById('playerTitle').innerText = target.name;
+            document.getElementById('playerCat').innerText = target.category;
+            document.getElementById('playerModal').classList.add('active');
+            document.getElementById('pinOverlay').classList.remove('active');
+
+            const video = document.getElementById('videoPlayer');
+            const radioBg = document.getElementById('radioBgVideo');
+            const url = target.url.split('#')[0];
+
+            if (target.category === 'Radyo') {
+                radioBg.style.display = 'block';
+                radioBg.play();
+            } else {
+                radioBg.style.display = 'none';
+                radioBg.pause();
+            }
+
+            if (Hls.isSupported() && (url.includes('.m3u8') || url.includes('.smil'))) {
+                if (hls) hls.destroy();
+                hls = new Hls({ enableWorker: true });
+                hls.loadSource(url);
+                hls.attachMedia(video);
+                hls.on(Hls.Events.MANIFEST_PARSED, () => video.play());
+            } else {
+                video.src = url;
+                video.play();
+            }
+        }
+
+        function closePlayer() {
+            isPlayerOpen = false;
+            pendingChannelToPlay = null;
+            document.getElementById('playerModal').classList.remove('active');
+            document.getElementById('pinOverlay').classList.remove('active');
+            const video = document.getElementById('videoPlayer');
+            const radioBg = document.getElementById('radioBgVideo');
+            video.pause();
+            radioBg.pause();
+            radioBg.style.display = 'none';
+            if (hls) hls.destroy();
+        }
+
+        function handleRightClick(e) {
+            e.preventDefault();
+            if (isPlayerOpen) {
+                closePlayer();
+            } else {
+                closeAddDialog();
+                closeSettingsDialog();
+            }
+        }
+
+        window.addEventListener('wheel', function(e) {
+            if (isPlayerOpen && !document.getElementById('pinOverlay').classList.contains('active')) {
+                const filtered = activeCategory === 'Tümü' ? allChannels : allChannels.filter(c => c.category === activeCategory);
+                if (filtered.length === 0) return;
+                if (e.deltaY > 0) {
+                    currentChannelIndex = (currentChannelIndex + 1) % filtered.length;
+                } else {
+                    currentChannelIndex = (currentChannelIndex - 1 + filtered.length) % filtered.length;
+                }
+                playChannelByFilteredIndex(currentChannelIndex);
+            }
+        });
+
+        function openAddDialog() { document.getElementById('addDialog').classList.add('active'); }
+        function closeAddDialog() { document.getElementById('addDialog').classList.remove('active'); }
+
+        function openSettingsDialog() { document.getElementById('settingsDialog').classList.add('active'); }
+        function closeSettingsDialog() { document.getElementById('settingsDialog').classList.remove('active'); }
+
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function submitCustom() {
+            const val = document.getElementById('m3uInput').value;
+            if (!val) return;
+            document.getElementById('statusMsg').innerText = "Ekleniyor ve otomatik gruplandırılıyor...";
+            pywebview.api.save_custom_input(val).then(res => {
+                if (res.success) {
+                    document.getElementById('statusMsg').innerText = `✅ ${res.count} kanal başarıyla eklendi ve gruplandırıldı!`;
+                    document.getElementById('m3uInput').value = "";
+                    setTimeout(() => {
+                        reloadAllData();
+                        closeAddDialog();
+                    }, 1200);
+                } else {
+                    document.getElementById('statusMsg').innerText = "❌ Hata: " + res.error;
+                }
+            });
+        }
+
+        function deleteSingle(id) {
+            pywebview.api.delete_custom_channel(id).then(() => reloadAllData());
+        }
+
+        function clearAllCustom() {
+            pywebview.api.clear_all_custom_channels().then(() => reloadAllData());
+        }
+
+        function updatePlaylistsFromGithub() {
+            document.getElementById('settingsStatus').innerText = "GitHub (samatevim-izmir) üzerinden listeler güncelleniyor...";
+            pywebview.api.update_from_github().then(res => {
+                if (res.success) {
+                    document.getElementById('settingsStatus').innerText = `✅ Listeler güncellendi: ${res.count} kanal yenilendi!`;
+                    reloadAllData();
+                } else {
+                    document.getElementById('settingsStatus').innerText = "❌ Güncelleme başarısız: " + res.error;
+                }
+            });
+        }
+
+        function checkAppUpdate() {
+            document.getElementById('settingsStatus').innerText = "Güncellemeler kontrol ediliyor (samatevim-izmir)...";
+            pywebview.api.check_app_update().then(res => {
+                document.getElementById('settingsStatus').innerText = res.message;
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+{
+  "id": "com.samatevim.turkiptv",
+  "name": "Türk IPTV & Nuvio Kataloğu",
+  "description": "Samatevim İzmir - Resmî Türk IPTV ve Nuvio Medya Kataloğu",
+  "version": "1.0.0",
+  "resources": [
+    "catalog",
+    "stream"
+  ],
+  "types": [
+    "tv",
+    "movie",
+    "radio"
+  ],
+  "catalogs": [
+    {
+      "id": "cat_ulusal_kanallar",
+      "type": "tv",
+      "name": "ULUSAL KANALLAR",
+      "genres": [
+        "ULUSAL KANALLAR"
+      ]
+    },
+    {
+      "id": "cat_si̇nema/di̇zi̇_kanallari",
+      "type": "tv",
+      "name": "SİNEMA/DİZİ KANALLARI",
+      "genres": [
+        "SİNEMA/DİZİ KANALLARI"
+      ]
+    },
+    {
+      "id": "cat_haber_kanallari",
+      "type": "tv",
+      "name": "HABER KANALLARI",
+      "genres": [
+        "HABER KANALLARI"
+      ]
+    },
+    {
+      "id": "cat_spor_kanallari",
+      "type": "tv",
+      "name": "SPOR KANALLARI",
+      "genres": [
+        "SPOR KANALLARI"
+      ]
+    },
+    {
+      "id": "cat_avrupa_kanallari",
+      "type": "tv",
+      "name": "AVRUPA KANALLARI",
+      "genres": [
+        "AVRUPA KANALLARI"
+      ]
+    },
+    {
+      "id": "cat_yerel_kanallar",
+      "type": "tv",
+      "name": "YEREL KANALLAR",
+      "genres": [
+        "YEREL KANALLAR"
+      ]
+    },
+    {
+      "id": "cat_çocuk_kanallari",
+      "type": "tv",
+      "name": "ÇOCUK KANALLARI",
+      "genres": [
+        "ÇOCUK KANALLARI"
+      ]
+    },
+    {
+      "id": "cat_müzi̇k_kanallari",
+      "type": "tv",
+      "name": "MÜZİK KANALLARI",
+      "genres": [
+        "MÜZİK KANALLARI"
+      ]
+    },
+    {
+      "id": "cat_belgesel_kanallari",
+      "type": "tv",
+      "name": "BELGESEL KANALLARI",
+      "genres": [
+        "BELGESEL KANALLARI"
+      ]
+    },
+    {
+      "id": "cat_di̇ni̇_kanallar",
+      "type": "tv",
+      "name": "DİNİ KANALLAR",
+      "genres": [
+        "DİNİ KANALLAR"
+      ]
+    },
+    {
+      "id": "cat_kibris_kanallari",
+      "type": "tv",
+      "name": "KIBRIS KANALLARI",
+      "genres": [
+        "KIBRIS KANALLARI"
+      ]
+    },
+    {
+      "id": "cat_radyo",
+      "type": "tv",
+      "name": "RADYO",
+      "genres": [
+        "RADYO"
+      ]
+    },
+    {
+      "id": "cat_azerbaycan_kanallari",
+      "type": "tv",
+      "name": "AZERBAYCAN KANALLARI",
+      "genres": [
+        "AZERBAYCAN KANALLARI"
+      ]
+    },
+    {
+      "id": "cat_kürtçe_kanallar",
+      "type": "tv",
+      "name": "KÜRTÇE KANALLAR",
+      "genres": [
+        "KÜRTÇE KANALLAR"
+      ]
+    },
+    {
+      "id": "cat_müzik_tv",
+      "type": "tv",
+      "name": "Müzik TV",
+      "genres": [
+        "Müzik TV"
+      ]
+    },
+    {
+      "id": "cat_genel",
+      "type": "tv",
+      "name": "Genel",
+      "genres": [
+        "Genel"
+      ]
+    },
+    {
+      "id": "cat_radyo",
+      "type": "tv",
+      "name": "Radyo",
+      "genres": [
+        "Radyo"
+      ]
+    },
+    {
+      "id": "cat_tv",
+      "type": "tv",
+      "name": "TV",
+      "genres": [
+        "TV"
+      ]
+    },
+    {
+      "id": "cat_belgesel",
+      "type": "tv",
+      "name": "Belgesel",
+      "genres": [
+        "Belgesel"
+      ]
+    },
+    {
+      "id": "cat_sinema_tv",
+      "type": "tv",
+      "name": "Sinema TV",
+      "genres": [
+        "Sinema TV"
+      ]
+    }
+  ]
+}

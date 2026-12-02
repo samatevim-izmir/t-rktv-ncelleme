@@ -1,0 +1,34 @@
+#EXTM3U
+#PLAYLIST:my-playlist radyo
+# Built with the CODECS.COM Playlist Builder
+
+#EXTINF:-1,Playlist
+https://dygedge2.radyotvonline.net/kralfm/playlist.m3u8?listeningSessionID=6ac07b0c07585992_4297774_AEnaQOq3__0000000TFKI&downloadSessionID=0
+
+#EXTINF:-1,Stream
+https://yayin.munihradio.com/8854/stream
+
+#EXTINF:-1,Playlist
+https://moondigitaledge.radyotvonline.net/90lar/playlist.m3u8?listeningSessionID=6af8b9af499f594c_612319_U048RGgG__0000000oDFd&downloadSessionID=0
+
+#EXTINF:-1,Playlist
+https://moondigitaledge.radyotvonline.net/palnostalji/playlist.m3u8?listeningSessionID=6af8b9af499f594c_612425_cYCdP78L__0000000oDYZ&downloadSessionID=0
+
+#EXTINF:-1,Stream.radyo45lik
+https://stream.radyo45lik.com:4545/
+
+#EXTINF:-1,Kafaradyo
+https://stream.radyotvonline.net/hls/play/kafaradyo.m3u8?UserCode=029833d4-18e4-43dd-a838-6eb6b5667c56
+
+#EXTINF:-1,Stream
+https://radyo.medyahost.com.tr/8034/stream?/;stream.mp3
+
+#EXTINF:-1,Stream
+https://yayin.kalpfm.com:8080/stream?/;stream.mp3
+
+#EXTINF:-1,Playlist
+https://wowza1.radyotvonline.com/shoutcast/liderfm.stream/playlist.m3u8
+
+#EXTINF:-1,Stream
+https://radyo.yayin.com.tr:4444/stream
+

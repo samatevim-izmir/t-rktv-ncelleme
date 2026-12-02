@@ -1,0 +1,40 @@
+#EXTM3U
+#PLAYLIST:my-playlist
+# Built with the CODECS.COM Playlist Builder
+
+#EXTINF:-1,Kanald 1080p
+https://demiroren.daioncdn.net/kanald/kanald_1080p.m3u8?&sid=8xtj67nfg5s3&app=da2109ea-5dfe-4107-89ab-23593336ed61&ce=3
+
+#EXTINF:-1,Showtv 1080p
+https://ciner.daioncdn.net/showtv/showtv_1080p.m3u8?ex=1664766175&st=RBzhSuGauna0OGld-DJUVA&tv=1&sid=8xtjhrr17dg9&app=4bc856ef-4c68-4a94-bc87-37dfaaa66558&ce=3
+
+#EXTINF:-1,Startv 720p
+https://dogus.daioncdn.net/startv/startv_720p.m3u8?&sid=8xtjx7f7oje8&app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3
+
+#EXTINF:-1,Atv 1080p
+https://trkvz.daioncdn.net/atv/atv_1080p.m3u8?e=1795339896&st=n_C_FPEFb1Nm7Ca7kEw21g&sid=8xtjp4dblngz&app=d1ce2d40-5256-4550-b02e-e73c185a314e&ce=3
+
+#EXTINF:-1,Nowtv 720p
+https://nowtv-live-ad.ercdn.net/nowtv/nowtv_720p.m3u8?e=1795352663&st=YWSkzWfdSLIXBa1ynLpdJw
+
+#EXTINF:-1,Tv8 1080p
+https://tv8.daioncdn.net/tv8/tv8_1080p.m3u8?&sid=8xtkn6o7k2q8&app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3
+
+#EXTINF:-1,Teve2 360p
+https://demiroren.daioncdn.net/teve2/teve2_360p.m3u8?&sid=8xtl15fms55t&app=6aab838a-437e-4a1b-bbd0-e30f79cdbbbd&ce=3
+
+#EXTINF:-1,Dmax 360p
+https://dogus.daioncdn.net/dmax/dmax_360p.m3u8?token=T2tvWUV2ei90WWxNOTQvM1Q0Tk41NWJIVTJMOGw3L2tLOHJEeVU1bzZFaz0=&sid=8xtlae72fb60&app=5a02c599-d17e-4982-9b04-090934d51af7&ce=3
+
+#EXTINF:-1,Tlc 360p
+https://dogus.daioncdn.net/tlc/tlc_360p.m3u8?token=N2xST0tIQ3BSYUFnTytJbmFEZW1MKzNha0w5aVkxcElGNzk3RkVqNWV3dz0=&sid=8xtllebsjt6n&app=1aca0aa1-06e3-41ff-a8e5-38d7df475469&ce=3
+
+#EXTINF:-1,Chunklist b2000096
+https://dogusdyg-kralpoptv.lg.mncdn.com/dogusdyg-kralpoptv/dogusdyg_kralpoptv.smil/chunklist_b2000096.m3u8?st=2Ykyqkap--gUaB2JVmPJvg&e=1795383034
+
+#EXTINF:-1,Chunklist b400000
+https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/broadcast_5c9e18f9c54e6.smil/chunklist_b400000.m3u8?md5=iNCHt8ggFBVnov173CywCQ&expires=1795380968
+
+#EXTINF:-1,Chunks
+https://listen.powerapp.com.tr/pturkslow/slow.smil/chunks.m3u8?nimblesessionid=1221401735
+

@@ -1,0 +1,5 @@
+﻿#EXTM3U
+#EXTINF:-1 group-title="TV",Tivi6
+https://live.artidijitalmedya.com/artidijital_tivi6/tivi6/playlist.m3u8
+#EXTINF:-1 group-title="TV",Kanal+
+https://live.artidijitalmedya.com/artidijital_kanalplus/kanalplus/mpeg/chunks.m3u8
